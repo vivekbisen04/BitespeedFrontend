@@ -1,0 +1,129 @@
+/**
+ * TextNode Styles
+ *
+ * Styling for the custom Text Node component
+ * - Mint/teal header (#7FE4D4)
+ * - Clean, modern interface
+ * - Visual feedback for selection
+ */
+
+.text-node {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-width: 200px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Selected state - highlighted border */
+.text-node.selected {
+  border: 2px solid #7FE4D4;
+  box-shadow: 0 4px 8px rgba(127, 228, 212, 0.3);
+}
+
+/* Node Header - Mint/Teal background */
+.node-header {
+  background: #7FE4D4;
+  padding: 8px 12px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.message-icon {
+  font-size: 16px;
+}
+
+.header-text {
+  flex: 1;
+}
+
+/* Node Body - Message content area */
+.node-body {
+  padding: 12px;
+  background: white;
+  border-radius: 0 0 8px 8px;
+}
+
+.message-text {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  word-wrap: break-word;
+  max-width: 200px;
+}
+
+/* Handle Styles */
+.handle {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #7FE4D4;
+  background: white;
+  border-radius: 50%;
+}
+
+.handle:hover {
+  background: #7FE4D4;
+  border-color: #5cc9b8;
+}
+
+/* Target handle - left side */
+.target-handle {
+  left: -6px;
+}
+
+/* Source handle - right side */
+.source-handle {
+  right: -6px;
+}
+
+/* Animations for node interactions */
+.text-node {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .text-node {
+    min-width: 160px;
+  }
+
+  .node-header {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .message-icon {
+    font-size: 14px;
+  }
+
+  .node-body {
+    padding: 10px;
+  }
+
+  .message-text {
+    font-size: 12px;
+    max-width: 160px;
+  }
+
+  .handle {
+    width: 10px;
+    height: 10px;
+  }
+}

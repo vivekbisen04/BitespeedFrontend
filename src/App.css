@@ -1,38 +1,383 @@
-.App {
-  text-align: center;
+/**
+ * Main App Styles
+ *
+ * Layout and styling for the main application container
+ * - Full-screen layout
+ * - Top bar with save button
+ * - Main content area with canvas and sidebar
+ * - Error banner for validation messages
+ * - Responsive design
+ * - Animations and transitions
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app {
+  width: 100vw;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: #f9fafb;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
+/* Animations */
+@keyframes slideDown {
   from {
-    transform: rotate(0deg);
+    top: -50px;
+    opacity: 0;
   }
   to {
-    transform: rotate(360deg);
+    top: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Error Banner - Red background with white text */
+.error-banner {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ef4444;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Success Banner - Green background with white text */
+.success-banner {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10b981;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Top Bar - Header with title and save button */
+.top-bar {
+  height: 60px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 10;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-bar h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Undo/Redo Controls */
+.undo-redo-controls {
+  display: flex;
+  gap: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 2px;
+  background: #f9fafb;
+}
+
+.icon-button {
+  background: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #374151;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: #7FE4D4;
+  color: #1f2937;
+  transform: scale(1.05);
+}
+
+.icon-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.save-button {
+  background: #7FE4D4;
+  color: #1f2937;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-button:hover {
+  background: #5cc9b8;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(127, 228, 212, 0.3);
+}
+
+.save-button:active {
+  transform: translateY(0);
+}
+
+/* Main Content Area - Canvas + Sidebar */
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Flow Canvas - React Flow container */
+.flow-canvas {
+  flex: 1;
+  background: #f9fafb;
+}
+
+/* Sidebar - Right panel for NodesPanel or SettingsPanel */
+.sidebar {
+  width: 300px;
+  background: white;
+  border-left: 1px solid #e5e7eb;
+}
+
+/* React Flow custom styles */
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__edge-path {
+  stroke: #7FE4D4;
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #5cc9b8;
+  stroke-width: 3;
+}
+
+.react-flow__controls {
+  bottom: 16px;
+  left: 16px;
+}
+
+.react-flow__controls-button {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-bottom: none;
+}
+
+.react-flow__controls-button:hover {
+  background: #f9fafb;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Keyboard Shortcuts Info */
+.shortcuts-info {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.shortcuts-info:hover {
+  opacity: 1;
+}
+
+.shortcuts-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shortcuts-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+kbd {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: #374151;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .top-bar h1 {
+    font-size: 18px;
+  }
+
+  .sidebar {
+    width: 280px;
+  }
+
+  .shortcuts-info {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 0 12px;
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .top-bar-left {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .top-bar h1 {
+    font-size: 16px;
+  }
+
+  .top-bar-right {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .save-button {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .main-content {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 40vh;
+    border-left: none;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .flow-canvas {
+    min-height: 60vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar h1 {
+    font-size: 14px;
+  }
+
+  .undo-redo-controls {
+    flex-shrink: 0;
+  }
+
+  .icon-button {
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+
+  .save-button {
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .sidebar {
+    max-height: 50vh;
+  }
+
+  .flow-canvas {
+    min-height: 50vh;
   }
 }
